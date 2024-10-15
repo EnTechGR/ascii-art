@@ -28,7 +28,7 @@ func main() {
 }
 
 func LocateLines(array []string) [][]int {
-	// Initialize an empty slice of slices
+	// Initialize an empty slice of slices!
 	lines := make([][]int, len(array))
 
 	// Loop through the array of words
