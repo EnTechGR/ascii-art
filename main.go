@@ -67,10 +67,11 @@ func PrintLinesFromArray(filename string, lineNumbers [][]int) error {
 	lines := strings.Split(string(content), "\n")
 
 	// // Iterate over each array of line numbers
-	for i, lineArray := range lineNumbers {
+	for _, lineArray := range lineNumbers {
 		for i := 0; i < 8; i++ {
-			// if we find an empty array, we break the loop without printing anything
+			// if we find an empty array, we break the loop after printing new line
 			if len(lineArray) == 0 {
+				fmt.Println()
 				break
 			}
 			// Print the next 8 lines of each index in the array
@@ -80,11 +81,6 @@ func PrintLinesFromArray(filename string, lineNumbers [][]int) error {
 			}
 			fmt.Println()
 		}
-		if i != len(lineNumbers)-1 {
-			// Print a newline after finishing each inner array except the last one
-			fmt.Println()
-		}
-
 	}
 
 	return nil
