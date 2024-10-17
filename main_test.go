@@ -59,21 +59,16 @@ func TestPrintLinesFromArray(t *testing.T) {
 		t.Fatalf("standard.txt file does not exist: %v", err)
 	}
 
-	// Test with valid line numbers, update the line numbers based on your standard.txt content
-	lineNumbers := [][]int{
-		{362, 623, 686, 686, 713}, // These are placeholders; you'll adjust based on your expected output
-	}
-
-	// Capture the printed output
-	var buf bytes.Buffer
-	t.Logf("Testing PrintLinesFromArray with standard.txt and lineNumbers: %v", lineNumbers)
-	err := PrintLinesFromArrayHelper(standardFile, lineNumbers, &buf)
-	if err != nil {
-		t.Fatalf("PrintLinesFromArray returned an error: %v", err)
-	}
-
-	// Update this expected output according to the actual content of standard.txt
-	expectedOutput := ` _    _          _   _          
+	tests := []struct{
+		lineNumbers [][]int
+		expectedOutput string
+		description string
+	}{
+		{
+			lineNumbers: [][]int{
+				{362, 623, 686, 686, 713},
+			},
+			expectedOutput: ` _    _          _   _          
 | |  | |        | | | |         
 | |__| |   ___  | | | |   ___   
 |  __  |  / _ \ | | | |  / _ \  
@@ -81,15 +76,44 @@ func TestPrintLinesFromArray(t *testing.T) {
 |_|  |_|  \___| |_| |_|  \___/  
                                 
                                 
-`
+`,
+		},
+		{
+			lineNumbers: [][]int{
+				{362, 335, 398, 398, 425},
+			},
+			expectedOutput: ` _    _   ______   _        _         ____   
+| |  | | |  ____| | |      | |       / __ \  
+| |__| | | |__    | |      | |      | |  | | 
+|  __  | |  __|   | |      | |      | |  | | 
+| |  | | | |____  | |____  | |____  | |__| | 
+|_|  |_| |______| |______| |______|  \____/  
+                                             
+                                             
+`,
 
-	t.Logf("Captured output: \n%v", buf.String())
+		},
+	}
 
-	// Compare the captured output with the expected output
-	if buf.String() != expectedOutput {
-		t.Errorf("Expected output:\n%v\nBut got:\n%v", expectedOutput, buf.String())
+	// Iterate over each test case
+	for _, test := range tests {
+		var buf bytes.Buffer
+		t.Logf("Testing PrintLinesFromArray with %s", test.description)
+
+		// Call the PrintLinesFromArrayHelper function to capture the output
+		err := PrintLinesFromArrayHelper(standardFile, test.lineNumbers, &buf)
+		if err != nil {
+			t.Fatalf("PrintLinesFromArray returned an error for %s: %v", test.description, err)
+		}
+
+		// Compare the captured output with the expected output
+		if buf.String() != test.expectedOutput {
+			t.Errorf("For %s, expected output:\n%v\nBut got:\n%v", test.description, test.expectedOutput, buf.String())
+		}
 	}
 }
+
+
 
 // PrintLinesFromArrayHelper is a helper function to allow injecting a custom writer (to capture output)
 func PrintLinesFromArrayHelper(filename string, lineNumbers [][]int, writer *bytes.Buffer) error {

@@ -51,6 +51,7 @@ func LocateLines(input string) [][]int {
 			lines[i] = append(lines[i], lineFromText)
 		}
 	}
+	//fmt.Println(lines)
 	return lines
 }
 
@@ -85,3 +86,4 @@ func PrintLinesFromArray(filename string, lineNumbers [][]int) error {
 
 	return nil
 }
+
