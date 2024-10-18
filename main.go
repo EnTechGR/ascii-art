@@ -29,8 +29,7 @@ func main() {
 // For example: "Hello\nworld" will become -> [[362 623 686 686 713] [785 713 740 686 614]]
 // Note that we seperate words only when we encounter "\n" and not " "
 func LocateLines(input string) [][]int {
-	// Replace "\r\n" to handle thinkertoy.txt Windows format
-	input = strings.Replace(input, "\r\n", "\n", -1)
+
 	// Split into different words when encountering "\n"
 	array := strings.Split(input, "\\n")
 
@@ -51,7 +50,7 @@ func LocateLines(input string) [][]int {
 			lines[i] = append(lines[i], lineFromText)
 		}
 	}
-	//fmt.Println(lines)
+
 	return lines
 }
 
@@ -63,9 +62,13 @@ func PrintLinesFromArray(filename string, lineNumbers [][]int) error {
 	if err != nil {
 		return err
 	}
-
-	// Split the content into lines
-	lines := strings.Split(string(content), "\n")
+	var lines []string
+	if filename == "thinkertoy.txt" {
+		// Split the content into lines
+		lines = strings.Split(string(content), "\r\n")
+	} else {
+		lines = strings.Split(string(content), "\n")
+	}
 
 	// // Iterate over each array of line numbers
 	for _, lineArray := range lineNumbers {
@@ -83,7 +86,5 @@ func PrintLinesFromArray(filename string, lineNumbers [][]int) error {
 			fmt.Println()
 		}
 	}
-
 	return nil
 }
-
