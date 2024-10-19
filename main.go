@@ -17,9 +17,13 @@ func main() {
 
 	lines := LocateLines(input)
 
-	err := PrintLinesFromArray(font, lines)
+	finalOutput, err := PrintLinesFromArray(font, lines)
 	if err != nil {
 		fmt.Print(err)
+	}
+
+	for _, lines := range finalOutput {
+		fmt.Println(lines)
 	}
 }
 
@@ -56,35 +60,36 @@ func LocateLines(input string) [][]int {
 
 // PrintLinesFromArray reads the specified lines from a text file and prints them
 // Before continuing to the next index of the two-dimensional slice, it will print the next 8 lines of each index in the inner array
-func PrintLinesFromArray(filename string, lineNumbers [][]int) error {
+func PrintLinesFromArray(filename string, lineNumbers [][]int) ([]string, error) {
 	// Read the entire file into memory
 	content, err := os.ReadFile(filename)
 	if err != nil {
-		return err
+		return []string{}, err
 	}
 	var lines []string
-	if filename == "thinkertoy.txt" {
+	if filename == "./fonts/thinkertoy.txt" {
 		// Split the content into lines
 		lines = strings.Split(string(content), "\r\n")
 	} else {
 		lines = strings.Split(string(content), "\n")
 	}
-
+	var outputLines []string
 	// // Iterate over each array of line numbers
 	for _, lineArray := range lineNumbers {
 		for i := 0; i < 8; i++ {
 			// if we find an empty array, we break the loop after printing new line
 			if len(lineArray) == 0 {
-				fmt.Println()
+				outputLines = append(outputLines, "")
 				break
 			}
+			var currentLine string
 			// Print the next 8 lines of each index in the array
 			for j := 0; j < len(lineArray); j++ {
-				fmt.Print(lines[lineArray[j]-1])
+				currentLine += lines[lineArray[j]-1]
 				lineArray[j]++
 			}
-			fmt.Println()
+			outputLines = append(outputLines, currentLine)
 		}
 	}
-	return nil
+	return outputLines, nil
 }
